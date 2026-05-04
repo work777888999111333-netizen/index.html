@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamBase — база мошенников | @UrumaKap</title>
+    <style>
+        :root {
+            --bg: #08080f;
+            --bg2: #0c0c18;
+            --surface: #13132a;
+            --surface2: #1a1a35;
+            --border: #2a2a45;
+            --border-accent: #7c3aed;
+            --text: #e8e8f5;
+            --text2: #9a9abf;
+            --accent: #8b5cf6;
+            --accent2: #a78bfa;
+            --accent-glow: rgba(139, 92, 246, 0.25);
+            --red: #ef4444;
+            --red-glow: rgba(239, 68, 68, 0.25);
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --yellow: #f59e0b;
+            --radius: 14px;
+            --radius-sm: 8px;
+            --radius-xs: 6px;
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 15% 0%, rgba(139, 92, 246, 0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 100%, rgba(139, 92, 246, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(120, 80, 220, 0.03) 0%, transparent 70%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a3a58;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: rgba(19, 19, 42, 0.88);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        .logo-icon-box {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 14px var(--accent-glow);
+        }
+        .logo-text {
+            font-weight: 800;
+            font-size: 19px;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+        .owner-tag {
+            font-size: 10px;
+            background: var(--surface2);
+            padding: 3px 8px;
+            border-radius: 12px;
+            color: var(--text2);
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        .owner-tag span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 13px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+        }
+        nav a:hover {
+            color: #fff;
+            background: var(--surface2);
+        }
+        nav a.active-tab {
+            color: #fff;
+            background: var(--accent);
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text2);
+            font-family: var(--font);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 13px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: #fff;
+            background: rgba(139, 92, 246, 0.08);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-avatar-sm {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .user-name-sm {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        /* ========== HERO + ПОИСК ========== */
+        .hero {
+            text-align: center;
+            padding: 44px 20px 28px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            color: var(--text2);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            display: flex;
+            gap: 6px;
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--surface2);
+            border-radius: 28px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .search-box:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .search-box input {
+            flex: 1;
+            padding: 11px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            font-family: var(--font);
+        }
+        .search-box input::placeholder {
+            color: #555;
+        }
+        .search-box button {
+            padding: 11px 20px;
+            border-radius: 24px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: var(--font);
+            white-space: nowrap;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+        .search-box button:hover {
+            background: var(--accent2);
+            box-shadow: 0 4px 18px var(--accent-glow);
+        }
+        .search-hints {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #555;
+        }
+        .search-hints span {
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .search-hints span:hover {
+            border-color: var(--accent);
+            color: var(--accent2);
+        }
+
+        /* ========== STATS ========== */
+        .stats-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0 20px 18px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            text-align: center;
+            min-width: 90px;
+            flex: 1;
+            max-width: 160px;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-accent);
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.1);
+        }
+        .stat-card .num {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .stat-card .lbl {
+            font-size: 10px;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* ========== MAIN ========== */
+        .main-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+        }
+        .section-head {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-head::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+        .alert {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #aaa;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        /* ========== CARDS ========== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            transition: border 0.2s, transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .card:hover::before {
+            opacity: 0.6;
+        }
+        .card:hover {
+            border-color: #444;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+        .card-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        .pill {
+            padding: 3px 9px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .pill-red {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--red);
+        }
+        .pill-yellow {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--yellow);
+        }
+        .pill-purple {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent2);
+        }
+        .card-title {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+        .card-sub {
+            font-size: 11px;
+            color: var(--text2);
+            margin-bottom: 8px;
+        }
+        .card-info {
+            font-size: 11px;
+            color: var(--text2);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .card-info .row {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .card-info .lbl {
+            color: #666;
+            min-width: 60px;
+            flex-shrink: 0;
+            font-size: 10px;
+        }
+        .card-info .val {
+            color: var(--text);
+            font-family: 'SF Mono', 'Cascadia Code', monospace;
+            font-size: 10px;
+            word-break: break-all;
+        }
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: #555;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+        }
+        .btn-xs {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            font-family: var(--font);
+            transition: opacity 0.2s;
+        }
+        .btn-xs.del {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--red);
+        }
+        .btn-xs.del:hover {
+            background: rgba(239, 68, 68, 0.35);
+        }
+        .btn-xs.approve {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--green);
+        }
+        .btn-xs.edit {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent2);
+        }
+
+        /* ========== BLOG ========== */
+        .blog-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 12px;
+            transition: border 0.2s;
+        }
+        .blog-card:hover {
+            border-color: #444;
+        }
+        .blog-card h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .blog-meta {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 8px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .blog-body {
+            font-size: 13px;
+            color: #bbb;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .blog-actions {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 5px;
+        }
+
+        /* ========== FORMS ========== */
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            max-width: 600px;
+        }
+        .field {
+            margin-bottom: 14px;
+        }
+        .field label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            font-size: 13px;
+            font-family: var(--font);
+            outline: none;
+            resize: vertical;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.08);
+        }
+        .field textarea {
+            min-height: 80px;
+        }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .btn-full {
+            width: 100%;
+            padding: 12px;
+            border-radius: 24px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: var(--font);
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+        .btn-purple {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+        .btn-purple:hover {
+            background: var(--accent2);
+            box-shadow: 0 4px 18px var(--accent-glow);
+        }
+        .btn-green {
+            background: var(--green);
+            color: #000;
+        }
+        .btn-blue {
+            background: var(--blue);
+            color: #fff;
+        }
+        .btn-red {
+            background: var(--red);
+            color: #fff;
+            box-shadow: 0 2px 10px var(--red-glow);
+        }
+
+        /* ========== MODAL ========== */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .modal-bg.open {
+            display: flex;
+        }
+        .modal-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            animation: modalIn 0.3s ease;
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.1);
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .modal-box h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            color: #777;
+            font-size: 20px;
+            cursor: pointer;
+            font-family: var(--font);
+            transition: color 0.2s;
+        }
+        .modal-close:hover {
+            color: #fff;
+        }
+        .modal-error {
+            color: var(--red);
+            font-size: 11px;
+            margin-top: 4px;
+            display: none;
+        }
+        .modal-link {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #666;
+        }
+        .modal-link a {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ========== EMPTY ========== */
+        .empty-block {
+            text-align: center;
+            padding: 50px 20px;
+            color: #444;
+        }
+        .empty-block .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .empty-block h3 {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        .empty-block p {
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* ========== ADMIN ========== */
+        .admin-box {
+            background: var(--surface);
+            border: 2px solid rgba(139, 92, 246, 0.4);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.05);
+        }
+        .admin-box h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+        .mod-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface2);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+            gap: 6px;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .mod-row:hover {
+            border-color: var(--border);
+        }
+        .mod-name {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .mod-badge {
+            font-size: 10px;
+            color: var(--text2);
+        }
+        .inline-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .inline-row input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            outline: none;
+            font-family: var(--font);
+            font-size: 12px;
+        }
+        .inline-row input:focus {
+            border-color: var(--accent);
+        }
+        .inline-row button {
+            padding: 8px 16px;
+            border-radius: 18px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 12px;
+        }
+
+        /* ========== PAGINATION ========== */
+        .pagination {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .pagination button {
+            padding: 6px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text2);
+            font-weight: 600;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: var(--font);
+            transition: all 0.2s;
+        }
+        .pagination button:hover {
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .pagination button.active-page {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* ========== TOAST ========== */
+        .toast-pop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 26px;
+            font-weight: 700;
+            font-size: 12px;
+            z-index: 400;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 0.3s;
+            pointer-events: none;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+        }
+        .toast-pop.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast-pop.err {
+            border-color: rgba(239, 68, 68, 0.4);
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 18px;
+            font-size: 11px;
+            color: #444;
+            background: var(--bg2);
+        }
+        footer .sig {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        /* ========== TABS ========== */
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .header-inner {
+                padding: 0 10px;
+                height: 52px;
+                gap: 4px;
+            }
+            .logo-icon-box {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+                border-radius: 7px;
+            }
+            .logo-text {
+                font-size: 16px;
+            }
+            .owner-tag {
+                display: none;
+            }
+            nav a {
+                font-size: 11px;
+                padding: 5px 8px;
+            }
+            .btn-outline {
+                font-size: 10px;
+                padding: 5px 9px;
+            }
+            .hero {
+                padding: 24px 12px 18px;
+            }
+            .hero h1 {
+                font-size: 21px;
+            }
+            .hero p {
+                font-size: 12px;
+            }
+            .search-box {
+                border-radius: 20px;
+                padding: 3px;
+            }
+            .search-box input {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            .search-box button {
+                font-size: 12px;
+                padding: 10px 16px;
+            }
+            .stats-row {
+                gap: 5px;
+                padding: 0 10px 12px;
+            }
+            .stat-card {
+                padding: 8px 8px;
+                min-width: 55px;
+                flex: 1 1 40%;
+                max-width: none;
+            }
+            .stat-card .num {
+                font-size: 18px;
+            }
+            .stat-card .lbl {
+                font-size: 8px;
+            }
+            .main-wrap {
+                padding: 0 10px 36px;
+            }
+            .section-head {
+                font-size: 15px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .card {
+                padding: 14px;
+            }
+            .card-avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            .card-title {
+                font-size: 14px;
+            }
+            .row-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .form-card {
+                padding: 14px;
+            }
+            .modal-box {
+                padding: 18px 14px;
+            }
+            .blog-card {
+                padding: 14px;
+            }
+            .blog-card h3 {
+                font-size: 14px;
+            }
+            .admin-box {
+                padding: 14px;
+            }
+            .toast-pop {
+                left: 8px;
+                right: 8px;
+                bottom: 14px;
+                text-align: center;
+                font-size: 11px;
+                padding: 10px 14px;
+            }
+            .empty-block {
+                padding: 36px 12px;
+            }
+            .empty-block .icon {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header-inner {
+                padding: 0 6px;
+                gap: 2px;
+            }
+            .logo-text {
+                font-size: 14px;
+            }
+            nav a {
+                font-size: 10px;
+                padding: 4px 6px;
+            }
+            .btn-outline {
+                font-size: 9px;
+                padding: 4px 7px;
+            }
+            .hero h1 {
+                font-size: 18px;
+            }
+            .stat-card {
+                flex: 1 1 100%;
+                max-width: none;
+            }
+            .card-info .row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1px;
+            }
+            .card-info .lbl {
+                min-width: auto;
+            }
+            .user-name-sm {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="header-inner">
+            <div class="logo-group" onclick="switchTab('home')">
+                <div class="logo-icon-box">⚠️</div>
+                <span class="logo-text">ScamBase</span>
+                <span class="owner-tag">by <span>@UrumaKap</span></span>
+            </div>
+            <nav>
+                <a onclick="switchTab('home')" id="nav-home" class="active-tab">🔍 База</a>
+                <a onclick="switchTab('blog')" id="nav-blog">📝 Блог</a>
+                <a onclick="switchTab('report')" id="nav-report">🚨 Сообщить</a>
+                <span id="auth-buttons">
+                    <button class="btn-outline" onclick="openModal('loginModal')">Войти</button>
+                    <button class="btn-outline" onclick="openModal('registerModal')">Регистрация</button>
+                </span>
+                <span id="user-badge" style="display:none;" class="user-info">
+                    <span class="user-avatar-sm" id="userAvatarSm"></span>
+                    <span class="user-name-sm" id="userLabel"></span>
+                    <button class="btn-outline" onclick="logout()">Выйти</button>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== МОДАЛ: ВХОД ==================== -->
+    <div class="modal-bg" id="loginModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+            <h2>🔐 Вход</h2>
+            <div class="field"><label>Логин</label><input type="text" id="loginUser" placeholder="Введите логин"></div>
+            <div class="field"><label>Пароль</label><input type="password" id="loginPass" placeholder="Введите пароль"></div>
+            <p class="modal-error" id="loginError">Неверный логин или пароль</p>
+            <button class="btn-full btn-purple" onclick="doLogin()">Войти</button>
+            <p class="modal-link">Нет аккаунта? <a onclick="closeModal('loginModal'); openModal('registerModal')">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛ: РЕГИСТРАЦИЯ ==================== -->
+    <div class="modal-bg" id="registerModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+            <h2>📝 Регистрация</h2>
+            <div class="field"><label>Придумайте логин</label><input type="text" id="regUser" placeholder="Логин"></div>
+            <div class="field"><label>Придумайте пароль</label><input type="password" id="regPass" placeholder="Пароль"></div>
+            <p class="modal-error" id="regError">Пользователь уже существует</p>
+            <button class="btn-full btn-green" onclick="doRegister()">Зарегистрироваться</button>
+            <p class="modal-link">Уже есть аккаунт? <a onclick="closeModal('registerModal'); openModal('loginModal')">Войти</a></p>
+        </div>
+    </div>
+
+    <!-- ==================== HERO + ПОИСК ==================== -->
+    <div class="tab-panel active" id="panel-home">
+        <div class="hero">
+            <h1>Проверь, с кем имеешь дело — <span>не дай себя обмануть</span></h1>
+            <p>Введи телефон, никнейм или номер карты для поиска в базе мошенников</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="+7 999 123-45-67 / @nickname / 4276..." onkeydown="if(event.key==='Enter')doSearch()">
+                <button onclick="doSearch()">🔍 Искать</button>
+            </div>
+            <div class="search-hints">
+                <span onclick="quickSearch('+7 916')">📱 +7 916</span>
+                <span onclick="quickSearch('@')">💬 @ник</span>
+                <span onclick="quickSearch('4276')">💳 4276</span>
+                <span onclick="switchTab('report')">🚨 Сообщить</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== СТАТИСТИКА ==================== -->
+    <div class="stats-row">
+        <div class="stat-card"><div class="num" id="statScammers">0</div><div class="lbl">В базе</div></div>
+        <div class="stat-card"><div class="num" id="statReports">0</div><div class="lbl">Жалоб</div></div>
+        <div class="stat-card"><div class="num" id="statMods">0</div><div class="lbl">Модеров</div></div>
+        <div class="stat-card"><div class="num" id="statPosts">0</div><div class="lbl">Постов</div></div>
+    </div>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <div class="main-wrap">
+
+        <!-- ТАБ: БАЗА -->
+        <div class="tab-panel active" id="content-home">
+            <div class="alert">
+                <span>⚖️</span>
+                <span><strong>Важно:</strong> Информация из пользовательских заявок. До решения суда лица считаются невиновными. Ст. 159 УК РФ.</span>
+            </div>
+            <div class="section-head">Последние добавленные</div>
+            <div class="grid-2" id="scammerGrid">
+                <div class="empty-block">
+                    <div class="icon">📭</div>
+                    <h3>База пока пуста</h3>
+                    <p>Станьте первым, кто сообщит о мошеннике.</p>
+                </div>
+            </div>
+            <div class="pagination" id="scammerPagination" style="display:none;"></div>
+        </div>
+
+        <!-- ТАБ: БЛОГ -->
+        <div class="tab-panel" id="content-blog">
+            <div class="section-head">📝 Блог сообщества</div>
+            <p style="color:var(--text2);font-size:12px;margin-bottom:16px;">Писать могут все зарегистрированные.</p>
+            <div id="blogContainer">
+                <div class="empty-block">
+                    <div class="icon">📝</div>
+                    <h3>Постов пока нет</h3>
+                    <p>Зарегистрируйтесь и напишите первый пост.</p>
+                </div>
+            </div>
+            <div class="pagination" id="blogPagination" style="display:none;"></div>
+            <div id="blogFormArea" style="display:none;margin-top:16px;">
+                <div class="form-card">
+                    <h3 style="margin-bottom:12px;">✍️ Написать пост</h3>
+                    <div class="field"><label>Заголовок</label><input type="text" id="blogTitle" placeholder="О чём пост?"></div>
+                    <div class="field"><label>Текст</label><textarea id="blogContent" placeholder="Поделитесь..."></textarea></div>
+                    <button class="btn-full btn-blue" onclick="publishPost()">📤 Опубликовать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ТАБ: СООБЩИТЬ -->
+        <div class="tab-panel" id="content-report">
+            <div class="section-head">🚨 Сообщить о мошеннике</div>
+            <div class="form-card">
+                <div class="row-2">
+                    <div class="field"><label>Имя / Псевдоним *</label><input type="text" id="scamName" placeholder="Иван Петров"></div>
+                    <div class="field"><label>Категория</label><select id="scamCategory"><option>Финансовая пирамида</option><option>Фейковый брокер</option><option>Лже-юрист</option><option>Крипто-скам</option><option>Фишинг</option><option>Другое</option></select></div>
+                </div>
+                <div class="row-2">
+                    <div class="field"><label>Телефон</label><input type="text" id="scamPhone" placeholder="+7 900 123-45-67"></div>
+                    <div class="field"><label>Никнейм / Ссылка</label><input type="text" id="scamNick" placeholder="@nickname"></div>
+                </div>
+                <div class="field"><label>Номер карты / Кошелёк</label><input type="text" id="scamWallet" placeholder="4276 XXXX XXXX XXXX"></div>
+                <div class="field"><label>Схема обмана</label><textarea id="scamDesc" placeholder="Как действовал мошенник?"></textarea></div>
+                <button class="btn-full btn-red" onclick="submitReport()">🚨 Отправить жалобу</button>
+                <p style="font-size:9px;color:#555;text-align:center;margin-top:6px;">Жалоба попадёт на проверку.</p>
+            </div>
+        </div>
+
+        <!-- АДМИН-ПАНЕЛЬ -->
+        <div id="adminArea" style="display:none;">
+            <div class="admin-box">
+                <h3>⚙️ Панель владельца @UrumaKap</h3>
+                <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Модераторы и настройки</p>
+                <h4 style="margin-bottom:6px;">🛡️ Модераторы</h4>
+                <div id="modListContainer"><p style="color:#555;font-size:11px;">Модераторов пока нет</p></div>
+                <div class="inline-row">
+                    <input type="text" id="newModName" placeholder="Логин пользователя">
+                    <button onclick="addModerator()">➕</button>
+                </div>
+                <h4 style="margin:16px 0 6px;">🔧 Настройки</h4>
+                <div class="field"><label>Название сайта</label><input type="text" id="siteNameSetting"></div>
+                <div class="field"><label>Email для связи</label><input type="text" id="siteEmailSetting"></div>
+                <button class="btn-full btn-purple" onclick="saveSettings()" style="margin-top:6px;">💾 Сохранить</button>
+            </div>
+            <div class="section-head">📋 Жалобы на модерации</div>
+            <div class="grid-2" id="allReportsGrid"><p style="color:#555;font-size:11px;">Нет жалоб</p></div>
+        </div>
+
+    </div>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer>
+        <p class="sig">👤 Владелец: @UrumaKap</p>
+        <p>ScamBase © 2026 • Профилактика мошенничества</p>
+        <p id="footerEmail">abuse@scambase.ru</p>
+    </footer>
+
+    <!-- ==================== ТОСТ ==================== -->
+    <div class="toast-pop" id="toast"></div>
+
+    <script>
+        // ========== ХРАНИЛИЩЕ ==========
+        const PREFIX = 'sb_';
+        const ITEMS_PER_PAGE = 6;
+
+        function load(key, def) { try { const v = localStorage.getItem(PREFIX + key); return v ? JSON.parse(v) : def; } catch (
+                e) { return def; } }
+
+        function save(key, val) { localStorage.setItem(PREFIX + key, JSON.stringify(val)); }
+
+        if (!localStorage.getItem(PREFIX + 'accounts')) {
+            save('accounts', { 'UrumaKap': { password: 'oploplopl', role: 'owner' } });
+        }
+        if (!localStorage.getItem(PREFIX + 'scammers')) save('scammers', []);
+        if (!localStorage.getItem(PREFIX + 'reports')) save('reports', []);
+        if (!localStorage.getItem(PREFIX + 'blog')) save('blog', []);
+        if (!localStorage.getItem(PREFIX + 'settings')) save('settings', { siteName: 'ScamBase', contactEmail: 'abuse@scambase.ru' });
+
+        let currentUser = load('session', null);
+        let scammerPage = 1;
+        let blogPage = 1;
+
+        function saveSession() { save('session', currentUser); }
+
+        const avatarColors = [
+            '#8b5cf6', '#a78bfa', '#7c3aed', '#6d28d9', '#5b21b6',
+            '#4c1d95', '#ec4899', '#f43f5e', '#ef4444', '#f97316',
+            '#eab308', '#22c55e', '#14b8a6', '#3b82f6', '#6366f1',
+        ];
+
+        function getAvatarColor(name) {
+            let hash = 0;
+            for (let i = 0; i < (name || '').length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+            return avatarColors[Math.abs(hash) % avatarColors.length];
+        }
+
+        function getInitials(name) {
+            if (!name) return '??';
+            const parts = name.trim().split(/\s+/);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return name.substring(0, 2).toUpperCase();
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ========== ТОСТ ==========
+        function toast(msg, err = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast-pop' + (err ? ' err' : '');
+            t.classList.add('visible');
+            clearTimeout(t._tid);
+            t._tid = setTimeout(() => t.classList.remove('visible'), 2800);
+        }
+
+        // ========== МОДАЛКИ ==========
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            if (id === 'loginModal') document.getElementById('loginError').style.display = 'none';
+            if (id === 'registerModal') document.getElementById('regError').style.display = 'none';
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        document.addEventListener('click', function(e) { if (e.target.classList.contains('modal-bg')) e.target.classList
+                .remove('open'); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { document.querySelectorAll('.modal-bg.open')
+                    .forEach(m => m.classList.remove('open')); } });
+
+        // ========== АВТОРИЗАЦИЯ ==========
+        function doLogin() {
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value.trim();
+            const accs = load('accounts', {});
+            if (accs[u] && accs[u].password === p) {
+                currentUser = { username: u, role: accs[u].role };
+                saveSession();
+                closeModal('loginModal');
+                document.getElementById('loginUser').value = '';
+                document.getElementById('loginPass').value = '';
+                toast('✅ Добро пожаловать, ' + u + '!');
+                refreshAll();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function doRegister() {
+            const u = document.getElementById('regUser').value.trim();
+            const p = document.getElementById('regPass').value.trim();
+            if (!u || !p) { toast('Заполните все поля', true); return; }
+            if (u.length < 2) { toast('Логин слишком короткий (мин. 2 символа)', true); return; }
+            if (p.length < 3) { toast('Пароль слишком короткий (мин. 3 символа)', true); return; }
+            const accs = load('accounts', {});
+            if (accs[u]) { document.getElementById('regError').style.display = 'block'; return; }
+            accs[u] = { password: p, role: 'user' };
+            save('accounts', accs);
+            closeModal('registerModal');
+            document.getElementById('regUser').value = '';
+            document.getElementById('regPass').value = '';
+            toast('✅ Регистрация успешна! Теперь войдите.');
+            setTimeout(() => openModal('loginModal'), 700);
+        }
+
+        function logout() {
+            currentUser = null;
+            saveSession();
+            refreshAll();
+            toast('Вы вышли из аккаунта');
+        }
+
+        // ========== ТАБЫ ==========
+        function switchTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(e => e.classList.remove('active'));
+            document.getElementById('panel-home')?.classList.remove('active');
+            ['content-home', 'content-blog', 'content-report'].forEach(id => { const el = document.getElementById(id); if (
+                    el) el.classList.remove('active'); });
+            if (name === 'home') { document.getElementById('panel-home').classList.add('active');
+                document.getElementById('content-home').classList.add('active'); }
+            if (name === 'blog') document.getElementById('content-blog').classList.add('active');
+            if (name === 'report') document.getElementById('content-report').classList.add('active');
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active-tab'));
+            const navEl = document.getElementById('nav-' + name);
+            if (navEl) navEl.classList.add('active-tab');
+            scammerPage = 1;
+            blogPage = 1;
+            refreshAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function quickSearch(text) {
+            switchTab('home');
+            document.getElementById('searchInput').value = text;
+            document.getElementById('searchInput').focus();
+            doSearch();
+        }
+
+        // ========== ПАГИНАЦИЯ ==========
+        function renderPagination(totalItems, currentPage, containerId, callback) {
+            const container = document.getElementById(containerId);
+            const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+            if (totalPages <= 1) { container.style.display = 'none'; return; }
+            container.style.display = 'flex';
+            let html = '';
+            html +=
+                `<button onclick="${callback}(${currentPage-1})" ${currentPage===1?'disabled':''}>◀</button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html +=
+                    `<button class="${i===currentPage?'active-page':''}" onclick="${callback}(${i})">${i}</button>`;
+            }
+            html +=
+                `<button onclick="${callback}(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>▶</button>`;
+            html +=
+                `<span style="font-size:10px;color:var(--text2);">${currentPage}/${totalPages}</span>`;
+            container.innerHTML = html;
+        }
+
+        // ========== ОТРИСОВКА ==========
+        function refreshAll() { updateAuthUI();
+            updateStats();
+            renderScammers();
+            renderBlog();
+            renderAdmin();
+            updateSettings(); }
+
+        function updateAuthUI() {
+            document.getElementById('auth-buttons').style.display = currentUser ? 'none' : 'inline';
+            document.getElementById('user-badge').style.display = currentUser ? 'flex' : 'none';
+            document.getElementById('blogFormArea').style.display = currentUser ? 'block' : 'none';
+            if (currentUser) {
+                const label = document.getElementById('userLabel');
+                const avatarSm = document.getElementById('userAvatarSm');
+                avatarSm.textContent = getInitials(currentUser.username);
+                avatarSm.style.background = getAvatarColor(currentUser.username);
+                const roleIcon = currentUser.role === 'owner' ? ' 👑' : currentUser.role === 'moderator' ? ' 🛡️' : '';
+                label.textContent = currentUser.username + roleIcon;
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('statScammers').textContent = load('scammers', []).length;
+            document.getElementById('statReports').textContent = load('reports', []).length;
+            document.getElementById('statPosts').textContent = load('blog', []).length;
+            const accs = load('accounts', {});
+            document.getElementById('statMods').textContent = Object.values(accs).filter(a => a.role === 'moderator').length;
+        }
+
+        function updateSettings() {
+            const s = load('settings', { siteName: 'ScamBase', contactEmail: 'abuse@scambase.ru' });
+            document.title = s.siteName + ' | @UrumaKap';
+            document.getElementById('footerEmail').textContent = s.contactEmail;
+            if (currentUser && currentUser.role === 'owner') {
+                document.getElementById('siteNameSetting').value = s.siteName;
+                document.getElementById('siteEmailSetting').value = s.contactEmail;
+            }
+        }
+
+        function saveSettings() {
+            if (!currentUser || currentUser.role !== 'owner') return;
+            const sn = document.getElementById('siteNameSetting').value.trim();
+            const se = document.getElementById('siteEmailSetting').value.trim();
+            save('settings', { siteName: sn || 'ScamBase', contactEmail: se || 'abuse@scambase.ru' });
+            updateSettings();
+            toast('✅ Настройки сохранены');
+        }
+
+        // ========== СКАМЕРЫ ==========
+        function renderScammers() {
+            const all = load('scammers', []);
+            const totalPages = Math.ceil(all.length / ITEMS_PER_PAGE);
+            if (scammerPage > totalPages) scammerPage = Math.max(1, totalPages);
+            const start = (scammerPage - 1) * ITEMS_PER_PAGE;
+            const list = all.slice(start, start + ITEMS_PER_PAGE);
+            const grid = document.getElementById('scammerGrid');
+            if (all.length === 0) {
+                grid.innerHTML =
+                    '<div class="empty-block"><div class="icon">📭</div><h3>База пока пуста</h3><p>Станьте первым, кто сообщит о мошеннике.</p></div>';
+                document.getElementById('scammerPagination').style.display = 'none';
+                return;
+            }
+            const canDel = currentUser && (currentUser.role === 'owner' || currentUser.role === 'moderator');
+            grid.innerHTML = list.map((s, i) => {
+                const realIdx = start + i;
+                const initials = getInitials(s.name);
+                const bg = getAvatarColor(s.name);
+                return `
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-avatar" style="background:${bg};">${escapeHTML(initials)}</div>
+                        <span class="pill pill-red">Активен</span>
+                    </div>
+                    <div class="card-title">${escapeHTML(s.name)}</div>
+                    <div class="card-sub">${escapeHTML(s.nick||'')} • ${escapeHTML(s.category||'')}</div>
+                    <div class="card-info">
+                        ${s.phone?`<div class="row"><span class="lbl">📱 Тел:</span><span class="val">${escapeHTML(s.phone)}</span></div>`:''}
+                        ${s.wallet?`<div class="row"><span class="lbl">💳 Карта:</span><span class="val">${escapeHTML(s.wallet)}</span></div>`:''}
+                        ${s.desc?`<div class="row"><span class="lbl">📋 Схема:</span><span class="val">${escapeHTML(s.desc.substring(0,50))}...</span></div>`:''}
+                    </div>
+                    <div class="card-bottom"><span>#${realIdx+1}</span><span>⚠ Жалоба</span></div>
+                    ${canDel?`<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);"><button class="btn-xs del" onclick="deleteScammer(${realIdx})">🗑 Удалить</button></div>`:''}
+                </div>`;
+            }).join('');
+            renderPagination(all.length, scammerPage, 'scammerPagination', 'goScammerPage');
+        }
+
+        function goScammerPage(page) {
+            const total = Math.ceil(load('scammers', []).length / ITEMS_PER_PAGE);
+            if (page < 1 || page > total) return;
+            scammerPage = page;
+            renderScammers();
+            document.getElementById('scammerGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function submitReport() {
+            const name = document.getElementById('scamName').value.trim();
+            if (!name) { toast('Введите имя мошенника', true); return; }
+            const reports = load('reports', []);
+            const scammers = load('scammers', []);
+            const entry = {
+                name,
+                category: document.getElementById('scamCategory').value,
+                phone: document.getElementById('scamPhone').value.trim(),
+                nick: document.getElementById('scamNick').value.trim(),
+                wallet: document.getElementById('scamWallet').value.trim(),
+                desc: document.getElementById('scamDesc').value.trim(),
+                date: new Date().toLocaleString('ru-RU'),
+            };
+            reports.push(entry);
+            scammers.push(entry);
+            save('reports', reports);
+            save('scammers', scammers);
+            ['scamName', 'scamPhone', 'scamNick', 'scamWallet', 'scamDesc'].forEach(id => document.getElementById(id).value =
+                '');
+            refreshAll();
+            switchTab('home');
+            toast('✅ Жалоба отправлена на проверку!');
+        }
+
+        function deleteScammer(i) {
+            if (!confirm('Удалить карточку #' + (i + 1) + ' навсегда?')) return;
+            const scammers = load('scammers', []);
+            scammers.splice(i, 1);
+            save('scammers', scammers);
+            const total = Math.ceil(scammers.length / ITEMS_PER_PAGE);
+            if (scammerPage > total) scammerPage = Math.max(1, total);
+            refreshAll();
+            toast('🗑 Карточка удалена');
+        }
+
+        function doSearch() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!q) { scammerPage = 1;
+                renderScammers(); return; }
+            const scammers = load('scammers', []);
+            const filtered = scammers.filter(s =>
+                (s.name || '').toLowerCase().includes(q) || (s.phone || '').includes(q) || (s.wallet || '').includes(
+                    q) || (s.nick || '').toLowerCase().includes(q) || (s.desc || '').toLowerCase().includes(q)
+            );
+            const grid = document.getElementById('scammerGrid');
+            document.getElementById('scammerPagination').style.display = 'none';
+            if (filtered.length === 0) {
+                grid.innerHTML =
+                    '<div class="empty-block"><div class="icon">🔍</div><h3>Ничего не найдено</h3><p>По запросу «' +
+                    escapeHTML(q) + '» совпадений нет.</p></div>';
+            } else {
+                const canDel = currentUser && (currentUser.role === 'owner' || currentUser.role === 'moderator');
+                grid.innerHTML = filtered.map((s, i) => {
+                    const initials = getInitials(s.name);
+                    const bg = getAvatarColor(s.name);
+                    const origIdx = scammers.indexOf(s);
+                    return `
+                    <div class="card">
+                        <div class="card-top">
+                            <div class="card-avatar" style="background:${bg};">${escapeHTML(initials)}</div>
+                            <span class="pill pill-purple">Найдено</span>
+                        </div>
+                        <div class="card-title">${escapeHTML(s.name)}</div>
+                        <div class="card-sub">${escapeHTML(s.nick||'')} • ${escapeHTML(s.category||'')}</div>
+                        <div class="card-info">
+                            ${s.phone?`<div class="row"><span class="lbl">📱 Тел:</span><span class="val">${escapeHTML(s.phone)}</span></div>`:''}
+                            ${s.wallet?`<div class="row"><span class="lbl">💳 Карта:</span><span class="val">${escapeHTML(s.wallet)}</span></div>`:''}
+                            ${s.desc?`<div class="row"><span class="lbl">📋 Схема:</span><span class="val">${escapeHTML(s.desc.substring(0,50))}...</span></div>`:''}
+                        </div>
+                        <div class="card-bottom"><span>#${origIdx+1}</span><span>⚠ Жалоба</span></div>
+                        ${canDel?`<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);"><button class="btn-xs del" onclick="deleteScammer(${origIdx})">🗑 Удалить</button></div>`:''}
+                    </div>`;
+                }).join('');
+            }
+            toast('🔍 Найдено: ' + filtered.length);
+        }
+
+        // ========== БЛОГ ==========
+        function renderBlog() {
+            const all = load('blog', []);
+            const totalPages = Math.ceil(all.length / ITEMS_PER_PAGE);
+            if (blogPage > totalPages) blogPage = Math.max(1, totalPages);
+            const start = (blogPage - 1) * ITEMS_PER_PAGE;
+            const posts = all.slice().reverse().slice(start, start + ITEMS_PER_PAGE);
+            const container = document.getElementById('blogContainer');
+            if (all.length === 0) {
+                container.innerHTML =
+                    '<div class="empty-block"><div class="icon">📝</div><h3>Постов пока нет</h3><p>Зарегистрируйтесь и напишите первый пост.</p></div>';
+                document.getElementById('blogPagination').style.display = 'none';
+                return;
+            }
+            const canDelAny = currentUser && (currentUser.role === 'owner' || currentUser.role === 'moderator');
+            container.innerHTML = posts.map(p => {
+                const realIdx = all.indexOf(p);
+                const canDel = canDelAny || (currentUser && currentUser.username === p.author);
+                return `
+                <div class="blog-card">
+                    <h3>${escapeHTML(p.title)}</h3>
+                    <div class="blog-meta">
+                        <span>👤 ${escapeHTML(p.author)}</span>
+                        <span>🕒 ${p.date||''}</span>
+                        ${p.author==='UrumaKap'?'<span style="color:var(--accent);font-weight:600;">👑</span>':''}
+                    </div>
+                    <div class="blog-body">${escapeHTML(p.content)}</div>
+                    ${canDel?`<div class="blog-actions"><button class="btn-xs del" onclick="deletePost(${realIdx})">🗑 Удалить</button></div>`:''}
+                </div>`;
+            }).join('');
+            renderPagination(all.length, blogPage, 'blogPagination', 'goBlogPage');
+        }
+
+        function goBlogPage(page) {
+            const total = Math.ceil(load('blog', []).length / ITEMS_PER_PAGE);
+            if (page < 1 || page > total) return;
+            blogPage = page;
+            renderBlog();
+            document.getElementById('blogContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function publishPost() {
+            if (!currentUser) { toast('Войдите, чтобы писать посты', true);
+                openModal('loginModal'); return; }
+            const title = document.getElementById('blogTitle').value.trim();
+            const content = document.getElementById('blogContent').value.trim();
+            if (!title || !content) { toast('Заполните заголовок и текст', true); return; }
+            const posts = load('blog', []);
+            posts.push({ title, content, author: currentUser.username, date: new Date().toLocaleString('ru-RU') });
+            save('blog', posts);
+            document.getElementById('blogTitle').value = '';
+            document.getElementById('blogContent').value = '';
+            blogPage = 1;
+            refreshAll();
+            switchTab('blog');
+            toast('✅ Пост опубликован!');
+        }
+
+        function deletePost(i) {
+            if (!confirm('Удалить этот пост навсегда?')) return;
+            const posts = load('blog', []);
+            posts.splice(i, 1);
+            save('blog', posts);
+            const total = Math.ceil(posts.length / ITEMS_PER_PAGE);
+            if (blogPage > total) blogPage = Math.max(1, total);
+            refreshAll();
+            toast('🗑 Пост удалён');
+        }
+
+        // ========== АДМИНКА ==========
+        function renderAdmin() {
+            const area = document.getElementById('adminArea');
+            if (!currentUser || currentUser.role !== 'owner') { area.style.display = 'none'; return; }
+            area.style.display = 'block';
+            const accs = load('accounts', {});
+            const mods = Object.entries(accs).filter(([_, v]) => v.role === 'moderator');
+            const mc = document.getElementById('modListContainer');
+            mc.innerHTML = mods.length === 0 ? '<p style="color:#555;font-size:11px;">Модераторов пока нет</p>' :
+                mods.map(([name]) => `
+                    <div class="mod-row"><span class="mod-name">🛡️ ${escapeHTML(name)}</span><span class="mod-badge">Модератор</span><button class="btn-xs del" onclick="removeModerator('${escapeHTML(name)}')">Удалить</button></div>
+                `).join('');
+            const reports = load('reports', []);
+            const rg = document.getElementById('allReportsGrid');
+            rg.innerHTML = reports.length === 0 ? '<p style="color:#555;font-size:11px;">Нет жалоб</p>' :
+                reports.map((r, i) => `
+                    <div class="card" style="border-color:var(--yellow);">
+                        <div class="card-title">📩 ${escapeHTML(r.name)}</div>
+                        <div class="card-sub">${escapeHTML(r.category)} • ${escapeHTML(r.nick||'')}</div>
+                        <div class="card-info">${r.phone?`<div class="row"><span class="lbl">Тел:</span><span class="val">${escapeHTML(r.phone)}</span></div>`:''}${r.wallet?`<div class="row"><span class="lbl">Карта:</span><span class="val">${escapeHTML(r.wallet)}</span></div>`:''}</div>
+                        <div style="display:flex;gap:6px;margin-top:8px;">
+                            <button class="btn-xs approve" onclick="approveReport(${i})">✅ Одобрить</button>
+                            <button class="btn-xs del" onclick="deleteReport(${i})">🗑 Отклонить</button>
+                        </div>
+                    </div>`).join('');
+        }
+
+        function addModerator() {
+            if (!currentUser || currentUser.role !== 'owner') return;
+            const name = document.getElementById('newModName').value.trim();
+            if (!name) { toast('Введите логин', true); return; }
+            const accs = load('accounts', {});
+            if (!accs[name]) { toast('Пользователь не найден. Сначала он должен зарегистрироваться.', true); return; }
+            if (accs[name].role === 'owner') { toast('Владельца нельзя сделать модератором', true); return; }
+            if (accs[name].role === 'moderator') { toast('Этот пользователь уже модератор', true); return; }
+            accs[name].role = 'moderator';
+            save('accounts', accs);
+            document.getElementById('newModName').value = '';
+            refreshAll();
+            toast('✅ ' + name + ' назначен модератором');
+        }
+
+        function removeModerator(name) {
+            if (!confirm('Снять модератора ' + name + '?')) return;
+            const accs = load('accounts', {});
+            if (accs[name]) accs[name].role = 'user';
+            save('accounts', accs);
+            refreshAll();
+            toast(name + ' больше не модератор');
+        }
+
+        function approveReport(i) {
+            const reports = load('reports', []);
+            reports.splice(i, 1);
+            save('reports', reports);
+            refreshAll();
+            toast('✅ Жалоба одобрена');
+        }
+
+        function deleteReport(i) {
+            if (!confirm('Отклонить жалобу?')) return;
+            const reports = load('reports', []);
+            reports.splice(i, 1);
+            save('reports', reports);
+            refreshAll();
+            toast('🗑 Жалоба отклонена');
+        }
+
+        // ========== СТАРТ ==========
+        refreshAll();
+        switchTab('home');
+    </script>
+</body>
+</html>
